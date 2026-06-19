@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>leyu 稳定访问 · 信息卡片式介绍</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .page-wrap {
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    /* hero card */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+      padding: 3rem 2.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #e9ecef;
+      transition: box-shadow 0.2s;
+    }
+
+    .hero-card h1 {
+      font-size: 2.6rem;
+      font-weight: 550;
+      letter-spacing: -0.02em;
+      color: #1a1d23;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-card h1 span {
+      background: linear-gradient(145deg, #2b3a4a, #1f2a36);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #4a5568;
+      line-height: 1.6;
+      max-width: 720px;
+      border-left: 4px solid #cbd5e0;
+      padding-left: 1.25rem;
+      margin: 1rem 0 0.5rem;
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .card-item {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem 1.5rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.01);
+      transition: transform 0.15s ease, box-shadow 0.2s;
+    }
+
+    .card-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      background: #edf2f7;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      color: #2d3748;
+    }
+
+    .card-item h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .card-item p {
+      color: #3f4a5a;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .card-item .tag {
+      display: inline-block;
+      background: #eef2f6;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      color: #334155;
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .audience-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.75rem;
+      margin: 0.75rem 0 0.2rem;
+    }
+
+    .audience-badge {
+      background: #f8fafc;
+      border: 1px solid #dee4ed;
+      border-radius: 40px;
+      padding: 0.2rem 0.9rem;
+      font-size: 0.8rem;
+      color: #1f2a3f;
+      font-weight: 450;
+    }
+
+    /* 自然链接段落 */
+    .link-block {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2rem 2rem 2.2rem;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+      margin: 2rem 0 1.5rem;
+    }
+
+    .link-block h2 {
+      font-size: 1.35rem;
+      font-weight: 560;
+      color: #1e293b;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.01em;
+    }
+
+    .link-block p {
+      color: #2d3b4e;
+      line-height: 1.7;
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .link-block a {
+      color: #1e2a3a;
+      text-decoration: none;
+      font-weight: 550;
+      border-bottom: 1.5px solid #b5c2d0;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .link-block a:hover {
+      border-bottom-color: #1e2a3a;
+      color: #0f172a;
+    }
+
+    .faq-mini {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #e2e8f0;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      margin-top: 1.2rem;
+    }
+
+    .faq-mini .q-item {
+      margin-bottom: 0.9rem;
+    }
+
+    .faq-mini .q-item strong {
+      display: block;
+      color: #1f2937;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      font-size: 0.98rem;
+    }
+
+    .faq-mini .q-item span {
+      color: #3f4a60;
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    .faq-mini .q-item:last-child {
+      margin-bottom: 0;
+    }
+
+    hr.soft-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #d0d8e3, transparent);
+      margin: 1.2rem 0 1rem;
+    }
+
+    .meta-note {
+      text-align: center;
+      color: #65748b;
+      font-size: 0.8rem;
+      margin-top: 2.5rem;
+      border-top: 1px solid #dce1e9;
+      padding-top: 1.6rem;
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1.2rem 1rem;
+      }
+      .hero-card {
+        padding: 2rem 1.3rem;
+      }
+      .hero-card h1 {
+        font-size: 2rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+      .link-block {
+        padding: 1.5rem 1.2rem;
+      }
+      .faq-mini {
+        padding: 1.3rem 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- hero 卡片 -->
+    <div class="hero-card">
+      <h1><span>leyu</span> · 稳定接入与页面说明</h1>
+      <div class="hero-sub">
+        面向有固定访问需求的用户，提供可直接使用的基础链路与简洁的界面说明。<br>
+        下文从卡片信息、使用场景与人群角度展开，供参考评估。
+      </div>
+    </div>
+
+    <!-- 用途卡片 + 适合人群 融合 -->
+    <div class="card-grid">
+      <div class="card-item">
+        <div class="card-icon">⚙️</div>
+        <div class="tag">用途范围</div>
+        <h3>常规访问入口</h3>
+        <p>提供一个可直接使用的稳定地址，适用于日常浏览、信息获取及基础服务调用。不依赖额外跳转或中间页。</p>
+        <div class="audience-row">
+          <span class="audience-badge">日常用户</span>
+          <span class="audience-badge">轻度使用</span>
+        </div>
+      </div>
+
+      <div class="card-item">
+        <div class="card-icon">🧩</div>
+        <div class="tag">用途范围</div>
+        <h3>功能查询与反馈</h3>
+        <p>可通过页面提供的结构快速定位相关内容。适合需要直接了解服务框架、功能分类或查阅简要指引的场景。</p>
+        <div class="audience-row">
+          <span class="audience-badge">信息查阅</span>
+          <span class="audience-badge">快速了解</span>
+        </div>
+      </div>
+
+      <div class="card-item">
+        <div class="card-icon">👥</div>
+        <div class="tag">适合人群</div>
+        <h3>个人及轻团队</h3>
+        <p>对访问稳定性有基础要求的个人用户、小型协作场景。无需复杂配置，打开即用，适合固定工作流中的一环。</p>
+        <div class="audience-row">
+          <span class="audience-badge">个人</span>
+          <span class="audience-badge">小团队</span>
+          <span class="audience-badge">轻度协作</span>
+        </div>
+      </div>
+
+      <div class="card-item">
+        <div class="card-icon">🌐</div>
+        <div class="tag">适合人群</div>
+        <h3>偏好简洁入口</h3>
+        <p>不希望经过多层跳转或聚合页的用户。直接面对目标站点，减少中间环节，适合对页面结构有清晰偏好的访问者。</p>
+        <div class="audience-row">
+          <span class="audience-badge">直达偏好</span>
+          <span class="audience-badge">结构清晰</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 自然链接段落 (包含 leyu 链接) -->
+    <div class="link-block">
+      <h2>关于稳定入口与使用场景</h2>
+      <p>
+        日常访问中，一个清晰、固定的地址能减少不必要的查找成本。<strong>leyu</strong> 作为直接可用的站点，其基础链路保持相对稳定，用户可将其视为常规访问目标之一。对需要固定入口的浏览器书签或工作流场景，可直接将地址存入。
+      </p>
+      <p>
+        如果需要了解具体的页面结构或功能分类，可通过 <a href="https://leyu-ssl.com">leyu</a> 自身页面内容进行判断。该地址不依赖中间跳转，适合作为长期保留的访问选项。结合个人使用习惯，可灵活决定是否将其设为常用。
+      </p>
+      <p>
+        此外，对于关注访问效率与信息密度的用户，建议先浏览站点内主要分区，再根据实际需求筛选功能。本页仅作客观介绍，具体适用性由用户自行验证。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要卡片 -->
+    <div class="faq-mini">
+      <div class="q-item">
+        <strong>🔹 这个地址主要用于什么？</strong>
+        <span>提供稳定的基础访问，用户可直接通过该地址获取页面内容，无需额外步骤。适用于日常信息查阅与功能使用。</span>
+      </div>
+      <div class="q-item">
+        <strong>🔹 适合哪些场景？</strong>
+        <span>个人日常使用、轻量协作、固定书签访问等。尤其适合偏好单一入口、减少中间跳转的用户。</span>
+      </div>
+      <hr class="soft-divider">
+      <div style="font-size:0.9rem; color:#3f4b5e; line-height:1.5;">
+        以上摘要基于常规使用情况整理，具体表现以实际页面为准。
+      </div>
+    </div>
+
+    <div class="meta-note">
+      本页为客观介绍 · 页面信息仅供参考
+    </div>
+  </div>
+</body>
+</html>
